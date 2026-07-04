@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -591,31 +591,25 @@ footer ul li a:hover{color:var(--orange);}
 
 <header id="hdr">
   <div class="wrap">
-    <a href="#home" class="logo">
-      <svg class="logo-ic" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <a href="#home" class="logo" style="display: flex; align-items: center; gap: 8px;">
+      <svg class="logo-ic" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 42px; height: 42px;">
         <defs>
-          <linearGradient id="pzGradPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f05a28" />
-            <stop offset="100%" stop-color="#ff7f50" />
+          <linearGradient id="lightBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#0ea5e9" />
           </linearGradient>
-          <linearGradient id="pzGradSecondary" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffd166" />
-            <stop offset="100%" stop-color="#f05a28" />
+          <linearGradient id="mediumBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4f46e5" />
+            <stop offset="100%" stop-color="#3b82f6" />
           </linearGradient>
-          <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity="0.3" />
-          </filter>
         </defs>
-        <circle cx="50" cy="50" r="45" fill="#0d1b2a" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
-        <circle cx="50" cy="50" r="35" stroke="rgba(240,90,40,0.15)" stroke-width="1" stroke-dasharray="4 2" />
-        <ellipse cx="50" cy="50" rx="35" ry="12" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
-        <g filter="url(#shadow)">
-          <path d="M 28,28 L 48,28 C 58,28 64,34 64,42 C 64,50 58,56 48,56 L 38,56 L 38,72" stroke="url(#pzGradPrimary)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M 44,54 L 68,54 L 46,74 L 70,74" stroke="url(#pzGradSecondary)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
-        </g>
-        <circle cx="48" cy="54" r="3.5" fill="#ffffff" />
+        <!-- Left Chevron (Cyan) -->
+        <path d="M 12 22 L 24 35 L 12 48 H 21.5 L 33.5 35 L 21.5 22 Z" fill="url(#lightBlueGrad)" />
+        <!-- Right Chevron (Blue) -->
+        <path d="M 52 14 L 31 35 L 52 56 H 42.5 L 21.5 35 L 42.5 14 Z" fill="url(#mediumBlueGrad)" />
       </svg>
-      <span class="logo-tx">Pak Zone Traders<small>Import &amp; Export House</small></span>
+      <div style="width: 1px; height: 28px; background: rgba(255, 255, 255, 0.22); margin: 0 4px 0 2px;"></div>
+      <span class="logo-tx">PAK ZONE TRADERS<small>Source, Ship, Success</small></span>
     </a>
     <nav class="mn">
       <ul>
@@ -980,31 +974,25 @@ footer ul li a:hover{color:var(--orange);}
   <div class="wrap">
     <div class="fg">
       <div>
-        <div class="logo" style="margin-bottom:14px;">
-          <svg class="logo-ic" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="logo" style="margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+          <svg class="logo-ic" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 42px; height: 42px;">
             <defs>
-              <linearGradient id="pzGradPrimaryFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f05a28" />
-                <stop offset="100%" stop-color="#ff7f50" />
+              <linearGradient id="lightBlueGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0ea5e9" />
               </linearGradient>
-              <linearGradient id="pzGradSecondaryFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ffd166" />
-                <stop offset="100%" stop-color="#f05a28" />
+              <linearGradient id="mediumBlueGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4f46e5" />
+                <stop offset="100%" stop-color="#3b82f6" />
               </linearGradient>
-              <filter id="shadowFooter" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity="0.3" />
-              </filter>
             </defs>
-            <circle cx="50" cy="50" r="45" fill="#0d1b2a" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
-            <circle cx="50" cy="50" r="35" stroke="rgba(240,90,40,0.15)" stroke-width="1" stroke-dasharray="4 2" />
-            <ellipse cx="50" cy="50" rx="35" ry="12" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
-            <g filter="url(#shadowFooter)">
-              <path d="M 28,28 L 48,28 C 58,28 64,34 64,42 C 64,50 58,56 48,56 L 38,56 L 38,72" stroke="url(#pzGradPrimaryFooter)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M 44,54 L 68,54 L 46,74 L 70,74" stroke="url(#pzGradSecondaryFooter)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-            <circle cx="48" cy="54" r="3.5" fill="#ffffff" />
+            <!-- Left Chevron (Cyan) -->
+            <path d="M 12 22 L 24 35 L 12 48 H 21.5 L 33.5 35 L 21.5 22 Z" fill="url(#lightBlueGradFooter)" />
+            <!-- Right Chevron (Blue) -->
+            <path d="M 52 14 L 31 35 L 52 56 H 42.5 L 21.5 35 L 42.5 14 Z" fill="url(#mediumBlueGradFooter)" />
           </svg>
-          <span class="logo-tx" style="color:#fff;">Pak Zone Traders<small>Import &amp; Export House</small></span>
+          <div style="width: 1px; height: 28px; background: rgba(255, 255, 255, 0.22); margin: 0 4px 0 2px;"></div>
+          <span class="logo-tx" style="color: #fff;">PAK ZONE TRADERS<small>Source, Ship, Success</small></span>
         </div>
         <p style="font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.45);max-width:280px;">An import and export trading house connecting Pakistan and China. Rice, salt, electronics, sports goods and cosmetics.</p>
       </div>
