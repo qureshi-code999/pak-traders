@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071525"/><stop offset="1" stop-color="#16324a"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#000" flood-opacity=".32"/></filter>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <circle cx="920" cy="160" r="240" fill="#62d86f" opacity=".13"/>
+  <g transform="translate(165 120)" filter="url(#shadow)">
+    <ellipse cx="430" cy="430" rx="420" ry="58" fill="#07111d" opacity=".38"/>
+    <circle cx="260" cy="305" r="105" fill="#d64028"/>
+    <path d="M210 218c36-70 95-54 115 0-50-18-78-18-115 0z" fill="#54c76a"/>
+    <ellipse cx="440" cy="318" rx="92" ry="125" fill="#f1b345" transform="rotate(-15 440 318)"/>
+    <path d="M395 214c35-52 77-46 103 0-42-12-69-11-103 0z" fill="#65d778"/>
+    <ellipse cx="625" cy="315" rx="90" ry="130" fill="#e5c16a" transform="rotate(14 625 315)"/>
+    <path d="M606 190c22 58 16 118-18 174" stroke="#58c56b" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="755" cy="318" r="92" fill="#8a4f2b"/>
+    <path d="M730 225c40-54 87-42 107 8-45-15-74-16-107-8z" fill="#7ed66a"/>
+  </g>
+  <text x="64" y="640" fill="#ffffff" font-family="Montserrat,Arial" font-size="54" font-weight="800">Vegetables</text>
+  <text x="64" y="682" fill="#cbd5df" font-family="Arial" font-size="25">Fresh and dried export-ready vegetables</text>
+</svg>

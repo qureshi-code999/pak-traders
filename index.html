@@ -194,7 +194,9 @@ h1.ht span{color:var(--orange);}
 .clbl{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:2px;}
 .cnum{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:700;color:#fff;}
 
-.rrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;}
+.rrow{display:flex;align-items:flex-start;flex-wrap:wrap;gap:18px;}
+.rgroup{display:flex;align-items:center;flex-wrap:wrap;gap:6px;}
+.rtitle{width:100%;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.52);margin-bottom:2px;}
 .rchip{padding:7px 14px;border:1px solid rgba(255,255,255,.2);border-radius:100px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px;}
 .rdot{width:5px;height:5px;border-radius:50%;background:var(--orange);}
 .rarr{color:rgba(255,255,255,.3);font-size:13px;margin:0 2px;}
@@ -320,10 +322,17 @@ h1.ht span{color:var(--orange);}
   display:flex;flex-direction:column;
 }
 .pc:hover{transform:translateY(-8px);background:rgba(255, 255, 255, 0.9);box-shadow:0 22px 55px rgba(0,0,0,.12);border-color:rgba(255, 255, 255, 0.85);}
-.pi{height:165px;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--navy),#1a3050);display:flex;align-items:center;justify-content:center;}
-.pi svg{width:54px;height:54px;stroke:rgba(255,255,255,.28);fill:none;stroke-width:1.2;}
+.pi{height:185px;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--navy),#1a3050);display:flex;align-items:center;justify-content:center;}
+.pi::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,13,26,0) 45%,rgba(6,13,26,.28));pointer-events:none;}
+.pi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease;}
+.pi img.fullpic{object-fit:contain;background:#fff;padding:10px;}
+.pi img.cardfill{object-fit:cover;object-position:center 18%;}
+.pc:hover .pi img{transform:scale(1.06);}
+.pc:hover .pi img.fullpic{transform:scale(1.02);}
+.pi > svg{width:54px;height:54px;stroke:rgba(255,255,255,.28);fill:none;stroke-width:1.2;}
 .ptag{
   position:absolute;top:14px;left:14px;
+  z-index:2;
   font-family:'Montserrat',sans-serif;font-size:9px;font-weight:800;
   letter-spacing:.12em;text-transform:uppercase;
   background:rgba(255,255,255,0.12);
@@ -412,21 +421,6 @@ h1.ht span{color:var(--orange);}
 }
 .wabox p{color:var(--muted);font-size:14px;line-height:1.65;flex:1;min-width:200px;}
 .wabox p strong{color:#fff;}
-
-/* NETWORK */
-.network{padding:120px 0;background:#fff;}
-.nsh{text-align:center;max-width:560px;margin:0 auto 60px;}
-.nsh h2{font-size:clamp(24px,3.5vw,40px);color:var(--navy);margin-bottom:12px;}
-.nsh p{color:var(--ink);font-size:15px;line-height:1.8;}
-.citygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
-.cc{background:#f8fafc;border:1px solid #e8eef5;border-radius:12px;padding:34px 20px;text-align:center;transition:.35s;}
-.cc:hover{background:var(--navy);border-color:var(--navy);transform:translateY(-6px);box-shadow:0 15px 35px rgba(0,0,0,0.15);}
-.cc:hover h4,.cc:hover .clab{color:#fff;}
-.cc:hover .cpin{background:rgba(240,90,40,.22);}
-.cpin{width:46px;height:46px;border-radius:50%;background:var(--orange-l);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;transition:.35s;}
-.cpin svg{width:20px;height:20px;stroke:var(--orange);fill:none;stroke-width:2;}
-.cc h4{font-size:17px;color:var(--navy);margin-bottom:5px;transition:.35s;}
-.clab{font-size:11.5px;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);transition:.35s;}
 
 /* CTA BAND */
 .ctaband{padding:100px 0;background:var(--orange);text-align:center;position:relative;overflow:hidden;}
@@ -574,13 +568,13 @@ footer ul li a:hover{color:var(--orange);}
 }
 @media(max-width:768px){
   .stats .wrap{grid-template-columns:1fr 1fr;}
-  .pgrid,.tgrid,.citygrid{grid-template-columns:1fr 1fr;}
+  .pgrid,.tgrid{grid-template-columns:1fr 1fr;}
   .phd{flex-direction:column;align-items:flex-start;}
   .fr{grid-template-columns:1fr;}
   .fg{grid-template-columns:1fr;}
 }
 @media(max-width:520px){
-  .pgrid,.tgrid,.citygrid{grid-template-columns:1fr;}
+  .pgrid,.tgrid{grid-template-columns:1fr;}
   .sgrid{grid-template-columns:1fr;}
   .hacts{flex-direction:column;align-items:flex-start;}
   .wapop{width:88vw;}
@@ -617,14 +611,13 @@ footer ul li a:hover{color:var(--orange);}
         <li><a href="#about">About Us</a></li>
         <li><a href="#products">Products</a></li>
         <li><a href="#transactions">Transactions</a></li>
-        <li><a href="#network">Our Network</a></li>
         <li><a href="#contact">Contact Us</a></li>
       </ul>
     </nav>
     <div style="display:flex;align-items:center;gap:12px;">
-      <a href="tel:+923035557474" class="btn btn-o" style="padding:11px 20px;font-size:12px;">
+      <a href="tel:+491633618362" class="btn btn-o" style="padding:11px 20px;font-size:12px;">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="7 7 17 7 17 17"/><line x1="7" y1="17" x2="17" y2="7"/></svg>
-        +92 303 5557474
+        +49 163 3618362
       </a>
       <button class="burger" id="burgerBtn"><span></span><span></span><span></span></button>
     </div>
@@ -639,7 +632,6 @@ footer ul li a:hover{color:var(--orange);}
     <li><a href="#about">About Us</a></li>
     <li><a href="#products">Products</a></li>
     <li><a href="#transactions">Transactions</a></li>
-    <li><a href="#network">Our Network</a></li>
     <li><a href="#contact">Contact Us</a></li>
   </ul>
 </div>
@@ -665,19 +657,36 @@ footer ul li a:hover{color:var(--orange);}
       <a href="#contact" class="btn btn-o">Contact Us
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="7 7 17 7 17 17"/><line x1="7" y1="17" x2="17" y2="7"/></svg>
       </a>
-      <a href="tel:+923035557474" class="callw">
+      <a href="tel:+491633618362" class="callw">
         <div class="callc"><svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23-.2-2.42-.59-3.53-1.18-.31-.17-.69-.13-.96.14l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.2c.28-.28.31-.67.14-.98C8.5 5.66 8.11 4.47 7.91 3.24c-.11-.75-.75-1.32-1.51-1.32H3.5c-.79 0-1.45.64-1.45 1.45C2.05 13.91 10.09 22 20 22c.81 0 1.45-.64 1.45-1.45v-3.66c0-.76-.57-1.4-1.31-1.51z"/></svg></div>
-        <div><div class="clbl">Call us any time</div><div class="cnum">+92 303 5557474</div></div>
+        <div><div class="clbl">Call us any time</div><div class="cnum">+49 163 3618362</div></div>
       </a>
     </div>
     <div class="rrow rev d4">
-      <span class="rchip"><span class="rdot"></span>Karachi</span>
-      <span class="rarr">&#8594;</span>
-      <span class="rchip"><span class="rdot"></span>Lahore</span>
-      <span class="rarr">&#8594;</span>
-      <span class="rchip"><span class="rdot"></span>Islamabad</span>
-      <span class="rarr">&#8594;</span>
-      <span class="rchip"><span class="rdot"></span>China</span>
+      <div class="rgroup">
+        <div class="rtitle">Domestic Trade</div>
+        <span class="rchip"><span class="rdot"></span>Karachi</span>
+        <span class="rarr">&#8594;</span>
+        <span class="rchip"><span class="rdot"></span>Lahore</span>
+        <span class="rarr">&#8594;</span>
+        <span class="rchip"><span class="rdot"></span>Islamabad</span>
+      </div>
+      <div class="rgroup">
+        <div class="rtitle">International Trade</div>
+        <span class="rchip"><span class="rdot"></span>China</span>
+        <span class="rarr">&#8594;</span>
+        <span class="rchip"><span class="rdot"></span>UK</span>
+        <span class="rarr">&#8594;</span>
+        <span class="rchip"><span class="rdot"></span>UAE</span>
+        <span class="rarr">&#8594;</span>
+        <span class="rchip"><span class="rdot"></span>Saudi Arabia</span>
+        <span class="rarr">&#8594;</span>
+        <span class="rchip"><span class="rdot"></span>Canada</span>
+        <span class="rarr">&#8594;</span>
+        <span class="rchip"><span class="rdot"></span>US</span>
+        <span class="rarr">&#8594;</span>
+        <span class="rchip"><span class="rdot"></span>Other Countries</span>
+      </div>
     </div>
   </div>
   <div class="sdots">
@@ -691,9 +700,9 @@ footer ul li a:hover{color:var(--orange);}
 <!-- STATS -->
 <section class="stats">
   <div class="wrap">
-    <div class="si"><div class="sn" data-c="4">0</div><div class="sl">Cities of Operation</div></div>
-    <div class="si"><div class="sn" data-c="7">0</div><div class="sl">Trade Categories</div></div>
-    <div class="si"><div class="sn" data-c="2">0</div><div class="sl">Global Contact Lines</div></div>
+    <div class="si"><div class="sn" data-c="10">0</div><div class="sl">Trade Locations</div></div>
+    <div class="si"><div class="sn" data-c="15">0</div><div class="sl">Trade Categories</div></div>
+    <div class="si"><div class="sn" data-c="8">0</div><div class="sl">Global Contact Lines</div></div>
     <div class="si"><div class="sn" data-c="24">0</div><div class="sl">Hour Support</div></div>
   </div>
 </section>
@@ -774,13 +783,13 @@ footer ul li a:hover{color:var(--orange);}
       <div class="revr">
         <div class="ey">About Pak Zone Traders</div>
         <h2>Built on Trust,<br>Trading Across Borders</h2>
-        <p>Pak Zone Traders Pvt Ltd. is a Pakistan-based import and export company headquartered in Islamabad, with active trade operations running through Karachi, Lahore and China.</p>
+        <p>Pak Zone Traders Pvt Ltd. is a Pakistan-based import and export company headquartered in Islamabad, with domestic trade across Karachi, Lahore and Islamabad plus international trade with China, UK, UAE, Saudi Arabia, Canada, US and other countries.</p>
         <p>We work as a single window between local producers and international buyers, managing sourcing, documentation, customs and delivery so your trade moves without friction.</p>
         <div class="apts">
-          <div class="apt"><div class="apic"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Multi-City Presence</b><span>Karachi &middot; Lahore &middot; Islamabad &middot; China</span></div></div>
+          <div class="apt"><div class="apic"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Domestic &amp; Global Presence</b><span>Pakistan &middot; China &middot; UK &middot; UAE &middot; Saudi Arabia &middot; Canada &middot; US</span></div></div>
           <div class="apt"><div class="apic"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><div><b>Dual Trade Desk</b><span>Import &amp; Export under one roof</span></div></div>
           <div class="apt"><div class="apic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8A8.5 8.5 0 0 1 12 19a8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 0 1 8.1-11.8h.5A8.48 8.48 0 0 1 21 11.5z"/></svg></div><div><b>Direct WhatsApp</b><span>Fast response &amp; order tracking</span></div></div>
-          <div class="apt"><div class="apic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div><div><b>Custom Sourcing</b><span>Outside our list? We source it</span></div></div>
+          <div class="apt"><div class="apic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-5"/></svg></div><div><b>Custom Clearance</b><span>Documentation &amp; clearance support</span></div></div>
         </div>
       </div>
     </div>
@@ -801,7 +810,7 @@ footer ul li a:hover{color:var(--orange);}
       <div class="sc rev-scale d2"><div class="scic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Verified Quality</h3><p>Every product batch is checked before dispatch, from rice grading to electronics testing.</p></div>
       <div class="sc rev-scale d3"><div class="scic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h3>Flexible Payments</h3><p>Bank transfer or WhatsApp-confirmed orders in PKR, USD, or EUR, whichever suits your business.</p></div>
       <div class="sc rev-scale d4"><div class="scic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div><h3>Secure and Documented</h3><p>Every order is confirmed and documented before dispatch. Full transparency at every step.</p></div>
-      <div class="sc rev-scale d1"><div class="scic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3>Custom Sourcing</h3><p>Have a product requirement outside our catalogue? Tell us what you need and we will source it.</p></div>
+      <div class="sc rev-scale d1"><div class="scic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-5"/></svg></div><h3>Custom Clearance Service</h3><p>We help manage customs documentation, clearance coordination and shipment release for smooth import and export movement.</p></div>
     </div>
   </div>
 </section>
@@ -814,48 +823,48 @@ footer ul li a:hover{color:var(--orange);}
     </div>
     <div class="pgrid" id="pg">
       <div class="pc rev-scale" data-cat="export">
-        <div class="pi"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <div class="pb"><h4>Electronics</h4><p>Consumer and industrial electronic goods sourced and exported to international buyers on request.</p><div class="pf"><span class="pcod">CAT: PZT-EX-01</span><a href="https://wa.me/923035557474?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Electronics%20(Export)." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+        <div class="pi"><img class="fullpic" src="assets/categories/electronics.jfif" alt="Electronics"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span></div>
+        <div class="pb"><h4>Electronics</h4><p>Consumer and industrial electronic goods sourced and exported to international buyers on request.</p><div class="pf"><span class="pcod">CAT: PZT-EX-01</span><a href="https://wa.me/491633618362?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Electronics%20(Export)." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
       </div>
       <div class="pc rev-scale d1" data-cat="export">
-        <div class="pi"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span><svg viewBox="0 0 24 24"><path d="M4 20c4-1 8-1 16 0M6 20c0-6 2-11 6-14 4 3 6 8 6 14"/></svg></div>
-        <div class="pb"><h4>Basmati Rice</h4><p>Long-grain, aromatic basmati rice, cleaned and graded for export in bulk or retail packaging.</p><div class="pf"><span class="pcod">CAT: PZT-EX-02</span><a href="https://wa.me/923035557474?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Basmati%20Rice." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+        <div class="pi"><img class="cardfill" src="assets/categories/basmati-rice-final.jfif" alt="Basmati Rice"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span></div>
+        <div class="pb"><h4>Basmati Rice</h4><p>Long-grain, aromatic basmati rice including 1121 quality, cleaned and graded for import and export in bulk or retail packaging.</p><div class="pf"><span class="pcod">CAT: PZT-EX-02</span><a href="https://wa.me/491633618362?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Basmati%20Rice." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
       </div>
       <div class="pc rev-scale d2" data-cat="export">
-        <div class="pi"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span><svg viewBox="0 0 24 24"><path d="M4 20c4-1 8-1 16 0M6 20c0-6 2-11 6-14 4 3 6 8 6 14"/></svg></div>
-        <div class="pb"><h4>Sela Rice &mdash; Premium</h4><p>Premium quality parboiled sela rice, sourced for consistent grain length and superior cooking quality.</p><div class="pf"><span class="pcod">CAT: PZT-EX-03</span><a href="https://wa.me/923035557474?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Sela%20Rice." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+        <div class="pi"><img src="assets/categories/sela-rice-premium.jpeg" alt="Sela Rice Premium"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span></div>
+        <div class="pb"><h4>Sela Rice &mdash; Premium</h4><p>Premium quality parboiled sela rice, sourced for consistent grain length and superior cooking quality.</p><div class="pf"><span class="pcod">CAT: PZT-EX-03</span><a href="https://wa.me/491633618362?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Sela%20Rice." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
       </div>
       <div class="pc rev-scale" data-cat="export">
-        <div class="pi"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
-        <div class="pb"><h4>Pink Himalayan Salt</h4><p>Natural Himalayan pink salt in food-grade and industrial grades, available in various pack sizes.</p><div class="pf"><span class="pcod">CAT: PZT-EX-04</span><a href="https://wa.me/923035557474?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Pink%20Salt." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+        <div class="pi"><img src="assets/categories/pink-salt-2.jfif" alt="Pink Himalayan Salt"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span></div>
+        <div class="pb"><h4>Pink Himalayan Salt</h4><p>Natural Himalayan pink salt in food-grade and industrial grades, available in various pack sizes.</p><div class="pf"><span class="pcod">CAT: PZT-EX-04</span><a href="https://wa.me/491633618362?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Pink%20Salt." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
       </div>
       <div class="pc rev-scale d1" data-cat="export">
-        <div class="pi"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg></div>
-        <div class="pb"><h4>Sports Products</h4><p>Manufactured sports goods and equipment, custom-branded and exported worldwide from Pakistan.</p><div class="pf"><span class="pcod">CAT: PZT-EX-05</span><a href="https://wa.me/923035557474?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Sports%20Products." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+        <div class="pi"><img class="fullpic" src="assets/categories/sports-products.jfif" alt="Sports Products"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span></div>
+        <div class="pb"><h4>Sports Products</h4><p>Manufactured sports goods and equipment, custom-branded and exported worldwide from Pakistan.</p><div class="pf"><span class="pcod">CAT: PZT-EX-05</span><a href="https://wa.me/491633618362?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Sports%20Products." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
       </div>
 
       <!-- Sugar -->
       <div class="pc rev-scale" data-cat="export">
-        <div class="pi"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"><path d="M12 2C8 2 4 6 4 10c0 5 8 12 8 12s8-7 8-12c0-4-4-8-8-8z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <div class="pb"><h4>Sugar</h4><p>Premium quality refined white sugar and raw sugar sourced from top Pakistani mills, available in bulk export quantities.</p><div class="pf"><span class="pcod">CAT: PZT-EX-06</span><a href="https://wa.me/923035557474?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Sugar." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+        <div class="pi"><img src="assets/categories/white-sugar.webp" alt="White Sugar"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span></div>
+        <div class="pb"><h4>Sugar</h4><p>Premium quality refined white sugar and raw sugar sourced from top Pakistani mills, available in bulk export quantities.</p><div class="pf"><span class="pcod">CAT: PZT-EX-06</span><a href="https://wa.me/491633618362?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Sugar." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
       </div>
 
       <!-- Vegetables -->
       <div class="pc rev-scale d1" data-cat="export">
-        <div class="pi"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"><path d="M12 22V12M12 12C12 12 7 9 5 5c3 0 5 1 7 3M12 12c0 0 5-3 7-7-3 0-5 1-7 3"/><path d="M5 19c2-2 4-3 7-3s5 1 7 3"/></svg></div>
-        <div class="pb"><h4>Vegetables</h4><p>Fresh and dried premium vegetables including onion, potato, garlic and more — hygienically packed and export-ready for international markets.</p><div class="pf"><span class="pcod">CAT: PZT-EX-07</span><a href="https://wa.me/923035557474?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Vegetables." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+        <div class="pi"><img src="assets/categories/vegetables.webp" alt="Vegetables"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span></div>
+        <div class="pb"><h4>Vegetables</h4><p>Fresh and dried premium vegetables including onion, potato, garlic and more — hygienically packed and export-ready for international markets.</p><div class="pf"><span class="pcod">CAT: PZT-EX-07</span><a href="https://wa.me/491633618362?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Vegetables." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
       </div>
 
       <!-- Fruits -->
       <div class="pc rev-scale d2" data-cat="export">
-        <div class="pi"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"><path d="M12 22s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/><path d="M12 4c0 0 1-3 4-3"/></svg></div>
-        <div class="pb"><h4>Fruits</h4><p>Premium seasonal fruits — mangoes, kinnow, dates and more — sourced directly from Pakistani orchards and exported worldwide with full cold-chain handling.</p><div class="pf"><span class="pcod">CAT: PZT-EX-08</span><a href="https://wa.me/923035557474?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Fruits." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+        <div class="pi"><img src="assets/categories/fruits.jfif" alt="Fruits"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span></div>
+        <div class="pb"><h4>Fruits</h4><p>Premium seasonal fruits — mangoes, kinnow, dates and more — sourced directly from Pakistani orchards and exported worldwide with full cold-chain handling.</p><div class="pf"><span class="pcod">CAT: PZT-EX-08</span><a href="https://wa.me/491633618362?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Fruits." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
       </div>
 
       <!-- Garments -->
       <div class="pc rev-scale d3" data-cat="export">
-        <div class="pi"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg></div>
-        <div class="pb"><h4>Garments</h4><p>High-quality readymade garments and fabric — casual wear, formal wear and workwear — manufactured in Pakistan and exported to international buyers at competitive prices.</p><div class="pf"><span class="pcod">CAT: PZT-EX-09</span><a href="https://wa.me/923035557474?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Garments." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+        <div class="pi"><img src="assets/categories/garments.avif" alt="Garments"><span class="ptag"><span class="exp">EXP</span><span class="div">·</span><span class="imp">IMP</span></span></div>
+        <div class="pb"><h4>Garments</h4><p>High-quality readymade garments and fabric — casual wear, formal wear and workwear — manufactured in Pakistan and exported to international buyers at competitive prices.</p><div class="pf"><span class="pcod">CAT: PZT-EX-09</span><a href="https://wa.me/491633618362?text=Hi%2C%20please%20share%20the%20catalogue%20for%20Garments." target="_blank" class="pcta">Get Catalogue<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
       </div></div>
       </div>
 
@@ -870,7 +879,7 @@ footer ul li a:hover{color:var(--orange);}
       <div class="tl revl">
         <div class="ey" style="color:rgba(240,90,40,.9);">Easy International Transactions</div>
         <h2>Trade Across Borders, Without the Hassle</h2>
-        <p>Whether you are a buyer in China or a supplier in Pakistan, Pak Zone Traders makes cross-border payments and orders simple, transparent and secure.</p>
+        <p>Whether you are a buyer in China, UK, UAE, Saudi Arabia, Canada, US or another country, Pak Zone Traders makes cross-border payments and orders simple, transparent and secure.</p>
         <div class="pchips">
           <div class="pchip"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Bank Wire</div>
           <div class="pchip"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg>PKR / USD / EUR</div>
@@ -888,24 +897,7 @@ footer ul li a:hover{color:var(--orange);}
     <div class="wabox rev">
       <svg width="34" height="34" viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38c1.46.8 3.1 1.22 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
       <p><strong>Start your order on WhatsApp right now.</strong> Our trade desk responds fast. Just send your requirement and we will get back with pricing, availability and delivery timeline.</p>
-      <a href="https://wa.me/923035557474?text=Hi%2C%20I%20would%20like%20to%20discuss%20an%20international%20order." target="_blank" class="btn btn-wa"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38c1.46.8 3.1 1.22 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>Start a WhatsApp Order</a>
-    </div>
-  </div>
-</section>
-
-<!-- NETWORK -->
-<section class="network" id="network">
-  <div class="wrap">
-    <div class="nsh">
-      <div class="ey" style="justify-content:center;">Our Network</div>
-      <h2 class="rev">Operating Across Four Trade Hubs</h2>
-      <p class="rev d1">Our import-export operations run through a connected network spanning Pakistan key commercial cities and our sourcing base in China.</p>
-    </div>
-    <div class="citygrid">
-      <div class="cc rev"><div class="cpin"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>Karachi</h4><div class="clab">Port &amp; Logistics Hub</div></div>
-      <div class="cc rev d1"><div class="cpin"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>Lahore</h4><div class="clab">Sourcing &amp; Production</div></div>
-      <div class="cc rev d2"><div class="cpin"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>Islamabad</h4><div class="clab">Head Office</div></div>
-      <div class="cc rev d3"><div class="cpin"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>China</h4><div class="clab">Import Sourcing Base</div></div>
+      <a href="https://wa.me/491633618362?text=Hi%2C%20I%20would%20like%20to%20discuss%20an%20international%20order." target="_blank" class="btn btn-wa"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38c1.46.8 3.1 1.22 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>Start a WhatsApp Order</a>
     </div>
   </div>
 </section>
@@ -917,7 +909,7 @@ footer ul li a:hover{color:var(--orange);}
     <p class="rev d1">Get in touch with our trade desk today. We respond fast and get your cargo moving without friction, from Pakistan to the world.</p>
     <div class="brow">
       <a href="#contact" class="btn btn-wo rev d2">Get a Free Quote</a>
-      <a href="https://wa.me/923035557474?text=Hi%2C%20I%20am%20interested%20in%20your%20import%20export%20services." target="_blank" class="btn btn-wa rev d3"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38c1.46.8 3.1 1.22 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>Chat on WhatsApp</a>
+      <a href="https://wa.me/491633618362?text=Hi%2C%20I%20am%20interested%20in%20your%20import%20export%20services." target="_blank" class="btn btn-wa rev d3"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38c1.46.8 3.1 1.22 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>Chat on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -947,12 +939,12 @@ footer ul li a:hover{color:var(--orange);}
         <p>Reach out for pricing, catalogues or to place an order. Our team responds fast on WhatsApp and by phone.</p>
         <div class="cinf"><div class="cinic"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Head Office</b><span>Office 6, Mezzanine Floor, Manzoor Plaza, Fazal-e-Haq Road, Blue Area, Islamabad, Pakistan</span></div></div>
         <div class="cinf"><div class="cinic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><b>Phone</b><a href="tel:+923035557474">+92 303 5557474</a> (Pakistan)<br><a href="tel:+491633618362">+49 163 3618362</a> (Germany)</div></div>
-        <div class="cinf"><div class="cinic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8A8.5 8.5 0 0 1 12 19a8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 0 1 8.1-11.8h.5A8.48 8.48 0 0 1 21 11.5z"/></svg></div><div><b>WhatsApp</b><a href="https://wa.me/923035557474" target="_blank">Chat with our trade desk</a></div></div>
+        <div class="cinf"><div class="cinic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8A8.5 8.5 0 0 1 12 19a8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 0 1 8.1-11.8h.5A8.48 8.48 0 0 1 21 11.5z"/></svg></div><div><b>WhatsApp</b><a href="https://wa.me/491633618362" target="_blank">Chat with our trade desk</a></div></div>
       </div>
       <form class="cform revr" id="qForm">
         <div class="fr">
           <div class="ff"><label>Full Name</label><input type="text" id="qN" placeholder="Your name" required></div>
-          <div class="ff"><label>Phone Number</label><input type="tel" id="qP" placeholder="+92 3XX XXXXXXX" required></div>
+          <div class="ff"><label>Phone Number</label><input type="tel" id="qP" placeholder="+49 163 3618362" required></div>
         </div>
         <div class="ff ffu"><label>Email Address</label><input type="email" id="qE" placeholder="you@company.com"></div>
         <div class="fr">
@@ -994,7 +986,7 @@ footer ul li a:hover{color:var(--orange);}
           <div style="width: 1px; height: 28px; background: rgba(255, 255, 255, 0.22); margin: 0 4px 0 2px;"></div>
           <span class="logo-tx" style="color: #fff;">PAK ZONE TRADERS<small>Source, Ship, Success</small></span>
         </div>
-        <p style="font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.45);max-width:280px;">An import and export trading house connecting Pakistan and China. Rice, salt, electronics, sports goods and cosmetics.</p>
+        <p style="font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.45);max-width:280px;">A domestic and international trading house connecting Pakistan with China, UK, UAE, Saudi Arabia, Canada, US and other countries.</p>
       </div>
       <div>
         <h5>Quick Links</h5>
@@ -1003,7 +995,6 @@ footer ul li a:hover{color:var(--orange);}
           <li><a href="#about">About Us</a></li>
           <li><a href="#products">Products</a></li>
           <li><a href="#transactions">Transactions</a></li>
-          <li><a href="#network">Our Network</a></li>
           <li><a href="#contact">Contact Us</a></li>
         </ul>
       </div>
@@ -1021,9 +1012,8 @@ footer ul li a:hover{color:var(--orange);}
         <h5>Contact Us</h5>
         <ul>
           <li>Office 6, Mezzanine Floor, Manzoor Plaza, Fazal-e-Haq Road, Blue Area, Islamabad</li>
-          <li><a href="tel:+923035557474">+92 303 5557474</a></li>
           <li><a href="tel:+491633618362">+49 163 3618362</a></li>
-          <li><a href="https://wa.me/923035557474" target="_blank">WhatsApp Chat</a></li>
+          <li><a href="https://wa.me/491633618362" target="_blank">WhatsApp Chat</a></li>
         </ul>
       </div>
     </div>
@@ -1039,7 +1029,7 @@ footer ul li a:hover{color:var(--orange);}
   <div class="wapop" id="waPop">
     <div class="wph"><div class="wpav">PZ</div><div><b>Pak Zone Traders</b><span>Typically replies within minutes</span></div><button class="wpc" id="wpClose">&#x2715;</button></div>
     <div class="wpb"><div class="wpm">Hi! &#128075; Interested in our export or import products? Send us a message and we will share pricing and catalogues.</div></div>
-    <div class="wpf"><a href="https://wa.me/923035557474?text=Hi%2C%20I%20am%20interested%20in%20your%20products." target="_blank"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38c1.46.8 3.1 1.22 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg> Start Chat</a></div>
+    <div class="wpf"><a href="https://wa.me/491633618362?text=Hi%2C%20I%20am%20interested%20in%20your%20products." target="_blank"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38c1.46.8 3.1 1.22 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg> Start Chat</a></div>
   </div>
   <button class="wabub" id="waBub">
     <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38c1.46.8 3.1 1.22 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
@@ -1078,7 +1068,7 @@ document.getElementById('qForm').addEventListener('submit',function(e){
   if(em)tx+="*Email:* "+em+"\n";
   tx+="*Interested In:* "+pr+"\n*Trade Type:* "+tt+"\n";
   if(ms)tx+="*Message:* "+ms+"\n";
-  window.open("https://wa.me/923035557474?text="+encodeURIComponent(tx),'_blank');
+  window.open("https://wa.me/491633618362?text="+encodeURIComponent(tx),'_blank');
   this.reset();
 });
 var secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('nav.mn a');
